@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Copy</title>
+<body style="font-family:sans-serif;padding:16px">Copiando…</body>
+<script>
+const t = decodeURIComponent(location.hash.slice(1) || '');
+(async () => {
+if (!t) { document.body.textContent = 'Nada para copiar.'; return; }
+try {
+await navigator.clipboard.writeText(t);
+document.body.textContent = 'Copiado al portapapeles. Puedes cerrar esta pestaña.';
+setTimeout(() => window.close(), 600);
+} catch (e) {
+document.body.innerHTML = '<p>No se pudo copiar automático. Selecciona y copia:</p>'
++ '<textarea style="width:100%;height:70vh">' + t + '</textarea>';
+}
+})();
+</script>
